@@ -1,0 +1,11 @@
+DEMONSTRATION TEXT. Some references below are real and some are invented on purpose.
+
+Firms gain an advantage from resources that are valuable and rare (Barney, 1991). Measurement quality was judged with average variance extracted (Fornell & Larcker, 1981). Davis (1989) showed that perceived usefulness drives the use of technology. Digital credit has changed how traders in Nairobi borrow (Wanjala & Prescott, 2023). Trust also matters (Morgan & Hunt, 1994), and service quality shapes loyalty (Zeithaml et al., 1996).
+
+REFERENCES
+Barney, J. (1991). Firm resources and sustained competitive advantage. Journal of Management, 17(1), 99-120. https://doi.org/10.1177/014920639101700108
+Davis, F. D. (1989). Perceived usefulness, perceived ease of use, and user acceptance of information technology. MIS Quarterly, 13(3), 319-340.
+Fornell, C., & Larcker, D. F. (1981). Evaluating structural equation models with unobservable variables and measurement error. Journal of Marketing Research, 18(1), 39-50.
+Morgan, R. M., & Hunt, S. D. (1994). The commitment-trust theory of relationship marketing. Journal of Marketing, 58(3), 20-38.
+Inventedname, Q. (2022). Mobile lending habits of imaginary traders in demonstration markets. Journal of Management, 48(2), 200-219. https://doi.org/10.1177/014920639101700108
+Wanjala, X., & Prescott, Y. (2023). Fictional digital credit and invented borrowing in a made-up market. Journal of Demonstration Finance, 7(2), 11-29. https://doi.org/10.9999/tc.demo.2023.00001

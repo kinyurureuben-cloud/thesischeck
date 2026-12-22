@@ -1,0 +1,33 @@
+INVENTED EXAMPLE for demonstration. It is not from any real thesis. Some numbers are wrong on purpose.
+
+4.2 Response rate
+Of the 384 questionnaires distributed, 312 out of 384 were returned, a response rate of 85.4%.
+
+4.3 Reliability
+Service quality had a Cronbach's alpha of 0.87, price fairness 0.79, and customer loyalty had a Cronbach's alpha of 1.12.
+
+4.4 Descriptive statistics
+Customer satisfaction had a mean of 3.42 (SD = 0.91), while trust had a mean of 6.10.
+
+4.5 Correlation and group differences
+Price fairness was positively related to customer satisfaction, r(310) = .28, p < .001. Trust differed by county, F(4, 307) = 1.92, p = .03. Women reported higher loyalty than men, t(310) = 2.10, p = .036. Repeat buyers were more satisfied, t(310) = 1.85, p = .04. Satisfaction was associated with repeat purchase, χ2(1) = 4.20, p = .04.
+
+4.6 Regression analysis
+The model explained 67.7% of the variance, R² = .677, adjusted R² = .669, F(3, 308) = 215.12, p < .001.
+
+Table 4.9 Model summary
+Model	R	R Square	Adjusted R Square	Std. Error of the Estimate
+1	.823a	.677	.674	.512
+
+Table 4.10 ANOVA
+Model	Sum of Squares	df	Mean Square	F	Sig.
+Regression	170.40	3	56.80	87.17	.000b
+Residual	81.32	308	.264
+Total	251.72	311
+
+Table 4.11 Coefficients
+Model	B	Std. Error	Beta	t	Sig.
+(Constant)	.412	.150		2.747	.006
+Price fairness	.298	.043	.301	6.930	.000
+Trust	.455	.051	.462	8.922	.000
+County	.012	.004	.088	1.200	.231
