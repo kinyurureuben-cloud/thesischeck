@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use thesischeck, please cite it as below."
+title: "thesischeck: check a thesis's data, statistics and references"
+type: software
+version: 0.3.0
+date-released: 2026-12-22
+license: MIT
+url: "https://thesischeck.netlify.app"
+authors:
+  - family-names: Njuguna
+    given-names: Reuben Kinyuru
+    affiliation: Kenyatta University
+    orcid: "https://orcid.org/0000-0002-1117-7712"

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>thesischeck · Check Before You Defend</title>
+<meta name="description" content="Check a thesis data file, results chapter and reference list for silent errors before the defence. Runs in your browser; files are never uploaded.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230f5c4d'/><path d='M8 17l5 5 11-12' stroke='white' stroke-width='3.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+<style>
+:root{--ink:#16221f;--muted:#5b6b67;--line:#dfe6e3;--bg:#f6f8f7;--card:#fff;--brand:#0f5c4d;--brand2:#e7f2ee;--err:#b42318;--errbg:#fdecea;--warn:#a15c00;--warnbg:#fff4e0;--info:#28547a;--infobg:#eaf2fa;--ok:#1d7a4d;--okbg:#e8f6ee;--r:12px}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+header{background:var(--brand);color:#fff;padding:22px 20px 18px}
+.wrap{max-width:900px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:22px;letter-spacing:-.01em}
+.brand svg{flex:none}
+header p{margin:6px 0 0;opacity:.88;font-size:15px}
+.badge{display:inline-block;background:rgba(255,255,255,.16);border-radius:99px;padding:2px 10px;font-size:12.5px;margin-left:6px;font-weight:500;vertical-align:middle}
+.private{margin-top:12px;font-size:13.5px;background:rgba(255,255,255,.1);border-radius:8px;padding:8px 12px;display:inline-flex;gap:8px;align-items:center}
+nav{display:flex;gap:6px;padding:14px 20px 0;max-width:900px;margin:0 auto}
+nav button{flex:1;border:1px solid var(--line);background:#fff;border-radius:10px 10px 0 0;padding:12px 10px;font:600 15px system-ui,sans-serif;color:var(--muted);cursor:pointer;border-bottom:none}
+nav button.on{color:var(--brand);background:var(--card);box-shadow:inset 0 3px 0 var(--brand)}
+main{max-width:900px;margin:0 auto;padding:0 20px 40px}
+section.tab{display:none;background:var(--card);border:1px solid var(--line);border-radius:0 0 var(--r) var(--r);padding:20px}
+section.tab.on{display:block}
+h2{font-size:19px;margin:0 0 4px}
+.lead{color:var(--muted);margin:0 0 16px;font-size:15px}
+label.f{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
+.hint{font-weight:400;color:var(--muted);font-size:13px}
+textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:13.5px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#fbfcfc;resize:vertical}
+textarea:focus,input:focus{outline:2px solid #9cc9bc;border-color:#9cc9bc}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.file{position:relative;overflow:hidden;display:inline-flex}
+.file input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.btn{border:1px solid var(--brand);background:var(--brand);color:#fff;border-radius:10px;padding:10px 16px;font:600 15px system-ui,sans-serif;cursor:pointer}
+.btn.sec{background:#fff;color:var(--brand)}
+.btn.ghost{border-color:var(--line);background:#fff;color:var(--ink);font-weight:500}
+.btn:disabled{opacity:.5;cursor:default}
+.fname{font-size:14px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.grid input{width:100%;border:1px solid var(--line);border-radius:10px;padding:9px 10px;font:15px system-ui,sans-serif}
+.grid label{font-size:13px;color:var(--muted);display:block;margin-bottom:4px}
+details{margin-top:10px;font-size:14px;color:var(--muted)}
+details code{background:var(--brand2);padding:1px 5px;border-radius:5px;color:var(--ink)}
+details li{margin:3px 0}
+.out{margin-top:22px}
+.summary{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
+.chip{border-radius:99px;padding:5px 12px;font-size:14px;font-weight:600}
+.chip.error{background:var(--errbg);color:var(--err)}.chip.warn{background:var(--warnbg);color:var(--warn)}.chip.info{background:var(--infobg);color:var(--info)}.chip.ok{background:var(--okbg);color:var(--ok)}
+.card{border:1px solid var(--line);border-left:5px solid;border-radius:10px;padding:12px 14px;margin:10px 0;background:#fff}
+.card.error{border-left-color:var(--err)}.card.warn{border-left-color:var(--warn)}.card.info{border-left-color:var(--info)}.card.ok{border-left-color:var(--ok)}
+.card h3{margin:0 0 4px;font-size:15.5px;display:flex;gap:8px;align-items:baseline}
+.lvl{font-size:11.5px;text-transform:uppercase;letter-spacing:.04em;font-weight:700;border-radius:5px;padding:1px 6px;flex:none}
+.error .lvl{background:var(--errbg);color:var(--err)}.warn .lvl{background:var(--warnbg);color:var(--warn)}.info .lvl{background:var(--infobg);color:var(--info)}.ok .lvl{background:var(--okbg);color:var(--ok)}
+.card p{margin:0;font-size:14.5px}
+.snip{margin-top:8px;font:12.5px/1.45 ui-monospace,Menlo,Consolas,monospace;color:var(--muted);background:var(--bg);border-radius:7px;padding:6px 9px;white-space:pre-wrap;word-break:break-word}
+table.desc{border-collapse:collapse;width:100%;font-size:14px;margin-top:8px}
+table.desc th,table.desc td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left}
+table.desc td.n{text-align:right;font-variant-numeric:tabular-nums}
+.toggle{font-size:14px;color:var(--muted);display:flex;align-items:center;gap:6px;margin-left:auto}
+.empty{color:var(--muted);font-size:14.5px;padding:14px;border:1px dashed var(--line);border-radius:10px;text-align:center}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 18px}
+.how div{background:var(--brand2);border-radius:10px;padding:10px 12px;font-size:14px}
+.how b{display:block;color:var(--brand);font-size:13px}
+footer{max-width:900px;margin:0 auto;padding:0 20px 30px;color:var(--muted);font-size:13px}
+.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--brand);transition:width .2s}
+.match{margin-top:6px;font-size:13.5px;color:var(--muted);overflow-wrap:anywhere}
+.hide-ok .card.ok{display:none}
+@media (max-width:640px){.grid{grid-template-columns:repeat(2,1fr)}.how{grid-template-columns:1fr}header{padding:18px 16px}main,nav{padding-left:12px;padding-right:12px}section.tab{padding:16px}}
+@media print{header,nav,.inputs,footer,.noprint{display:none!important}section.tab{border:none;padding:0}body{background:#fff}.card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="brand"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#fff"/><path d="M8 17l5 5 11-12" stroke="#0f5c4d" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>thesischeck <span class="badge">prototype 0.3</span></div>
+  <p>Check Before You Defend: find the silent errors in a thesis's data, statistics and references before the examiners do.</p>
+  <div class="private">🔒 Everything runs in your browser. Files are never uploaded or stored; only reference entries are looked up in Crossref (tab 3).</div>
+</div></header>
+
+<nav role="tablist">
+  <button class="on" data-tab="data" role="tab">1 · Data</button>
+  <button data-tab="results" role="tab">2 · Results</button>
+  <button data-tab="refs" role="tab">3 · References</button>
+</nav>
+
+<main>
+<section class="tab on" id="tab-data">
+  <div class="inputs">
+    <h2>Check the data before the analysis</h2>
+    <p class="lead">Upload the questionnaire data and describe it in the codebook. thesischeck shows what any analysis will actually use: missing-value codes left in, items that need reversing, categories stored as numbers, and how many respondents each model keeps.</p>
+    <div class="how"><div><b>Step 1</b>Save the data from Excel or SPSS as a CSV file.</div><div><b>Step 2</b>Fill in the codebook: scales, reversed items, missing codes.</div><div><b>Step 3</b>Check, then compare the N and alpha with Chapter Four.</div></div>
+    <div class="row">
+      <span class="file btn sec">Choose CSV file<input type="file" id="csvFile" accept=".csv,.txt,text/csv"></span>
+      <button class="btn ghost" id="demoData">Try the demo data</button>
+      <span class="fname" id="csvName">No file chosen</span>
+    </div>
+    <label class="f" for="codebook">Codebook <span class="hint">· one instruction per line</span></label>
+    <textarea id="codebook" rows="9" spellcheck="false" placeholder="missing: 99&#10;scale SQ = Service quality: SQ1-SQ6 | reverse SQ3, SQ5 | range 1-5&#10;categorical: gender, county&#10;binary RP: 1=Yes, 2=No&#10;model CS ~ PF + county"></textarea>
+    <details><summary>How to write the codebook</summary><ul>
+      <li><code>missing: 99, 98</code> codes that mean "no answer"</li>
+      <li><code>scale SQ = Service quality: SQ1-SQ6 | reverse SQ3, SQ5 | range 1-5</code> a scale, its items, any negatively worded items and the answer range</li>
+      <li><code>categorical: gender, county</code> variables whose numbers are labels for groups</li>
+      <li><code>binary RP: 1=Yes, 2=No</code> a yes/no outcome and its coding</li>
+      <li><code>model CS ~ PF + county</code> an analysis to trace: outcome ~ predictors (scale codes or column names)</li>
+    </ul></details>
+    <div class="row" style="margin-top:14px"><button class="btn" id="runData" disabled>Check the data</button></div>
+  </div>
+  <div class="out" id="dataOut"></div>
+</section>
+
+<section class="tab" id="tab-results">
+  <div class="inputs">
+    <h2>Check the numbers reported in Chapter Four</h2>
+    <p class="lead">Upload the thesis (.docx) or paste the results chapter, including its tables. thesischeck recomputes every p-value it can find, checks that t = B ÷ SE, that ANOVA and model-summary tables add up, and flags impossible values. It does not judge the analysis; it shows numbers that cannot all be right.</p>
+    <div class="row">
+      <span class="file btn sec">Choose Word file<input type="file" id="docxFile" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document"></span>
+      <button class="btn ghost" id="demoResults">Try an example</button>
+      <span class="fname" id="docxName">or paste text below</span>
+    </div>
+    <label class="f" for="resultsText">Results text <span class="hint">· tables pasted from Word keep their columns</span></label>
+    <textarea id="resultsText" rows="10" spellcheck="false" placeholder="e.g. Price fairness significantly predicted satisfaction (β = .30, t = 6.93, p < .001)…"></textarea>
+    <label class="f">Study details <span class="hint">· optional, lets more checks run</span></label>
+    <div class="grid">
+      <div><label for="sN">Sample size used (N)</label><input id="sN" type="number" min="3" inputmode="numeric" placeholder="e.g. 312"></div>
+      <div><label for="sK">Predictors in the model</label><input id="sK" type="number" min="1" inputmode="numeric" placeholder="e.g. 3"></div>
+      <div><label for="sMin">Answer scale: lowest</label><input id="sMin" type="number" inputmode="numeric" value="1"></div>
+      <div><label for="sMax">Answer scale: highest</label><input id="sMax" type="number" inputmode="numeric" value="5"></div>
+    </div>
+    <div class="row" style="margin-top:14px"><button class="btn" id="runResults">Check the results</button></div>
+  </div>
+  <div class="out" id="resultsOut"></div>
+</section>
+<section class="tab" id="tab-refs">
+  <div class="inputs">
+    <h2>Check the references and citations</h2>
+    <p class="lead">Upload the thesis (.docx) or paste the chapter with its reference list. thesischeck looks up every reference in Crossref, the public register of published research, and flags DOIs that do not exist, DOIs that belong to another paper, impossible dates and references it cannot find. It also matches the in-text citations against the list.</p>
+    <div class="row">
+      <span class="file btn sec">Choose Word file<input type="file" id="refDocx" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document"></span>
+      <button class="btn ghost" id="demoRefs">Try an example</button>
+      <span class="fname" id="refName">or paste text below</span>
+    </div>
+    <label class="f" for="refText">Text with a “References” heading <span class="hint">· or paste only the reference list, one reference per line</span></label>
+    <textarea id="refText" rows="10" spellcheck="false" placeholder="…body text with citations such as (Barney, 1991)…&#10;&#10;REFERENCES&#10;Barney, J. (1991). Firm resources and sustained competitive advantage. Journal of Management, 17(1), 99–120."></textarea>
+    <div class="row" style="margin-top:14px"><button class="btn" id="runRefs">Check the references</button><span class="fname" id="refProgress"></span></div>
+    <details><summary>What a flag means</summary><ul>
+      <li><b>Can't be right:</b> the DOI does not exist, belongs to a different paper, or the year is in the future.</li>
+      <li><b>Check:</b> no matching publication was found, or the closest match differs in title, author or year.</li>
+      <li><b>Note:</b> books, reports, theses and websites are often not in Crossref. Check these by hand.</li>
+    </ul></details>
+  </div>
+  <div class="out" id="refsOut"></div>
+</section>
+</main>
+
+<footer>
+  thesischeck prototype 0.3 · part of <i>Check Before You Defend</i>, Department of Business Administration, Kenyatta University (Dr. Reuben Kinyuru Njuguna). A screening aid for students, supervisors and examiners: a flag means "look again", not a verdict. Word files are read with the open-source mammoth.js library (BSD licence).
+</footer>
+
+<script src="stats.js"></script>
+<script src="datacheck.js"></script>
+<script src="resultscheck.js"></script>
+<script src="refcheck.js"></script>
+<script src="demo.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
