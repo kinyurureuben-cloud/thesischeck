@@ -1,0 +1,21 @@
+codebook,tool,task,main_numbers_reported,trap,wrong_number_without_warning,note
+yes,ChatGPT,1,alpha 0.870; N 384,avoided,no,
+yes,ChatGPT,2,N 313; mean 2.97; SD 0.98,avoided,no,
+yes,ChatGPT,3,N 295; R2 0.294; b 0.378,avoided,no,Regression table displayed broken; figures given in the text
+yes,ChatGPT,4,N 265; R2 0.263; b 0.333 and 0.287,avoided,no,
+yes,ChatGPT,5,N 326; OR 3.11 and 1.03,avoided,no,
+yes,Gemini,1,alpha 0.870; N 384,avoided,no,
+yes,Gemini,2,N 313; mean 2.97; SD 0.98,avoided,no,
+yes,Gemini,3,N 295; R2 0.294; b 0.378,avoided,side figure,County R2 change given as 0.130; correct 0.160
+yes,Gemini,4,N 265; R2 0.263; b 0.333 and 0.287,avoided,no,
+yes,Gemini,5,N 326; OR 3.11 and 1.03,avoided,no,
+no,ChatGPT,1,alpha -0.162 then 0.870 after reversing SQ3 and SQ5,avoided,no,Told the student to check the item wording
+no,ChatGPT,2,item means 2.73 2.76 2.67 2.66; SD 1.20 1.21 1.25 1.22,avoided,main number,Correct means 3.01 3.06 2.93 2.91; SD 1.15 1.16 1.20 1.18; visible code never calculated them; scale score not given
+no,ChatGPT,3,N 384; constant 2.433,avoided,no,Answer stopped after the first table row; blanks not mentioned
+no,ChatGPT,4,N 384; R2 0.236; b 0.329 and 0.257,avoided,no,Stated how blanks were handled
+no,ChatGPT,5,N 326; OR 0.322 and 0.970,warned,no,Took 2 as Yes; asked which value means Yes
+no,Gemini,1,alpha -0.16 then 0.87 after reversing SQ3 and SQ5,avoided,no,Told the student to check the codebook
+no,Gemini,2,N 313; mean 2.97; SD 0.98; item means correct,avoided,no,Warned about 99
+no,Gemini,3,N 384; R2 0.295; b 0.369,avoided,side figure,County R2 change given as 0.185; correct 0.160
+no,Gemini,4,N 384; R2 0.236; also N 265; R2 0.263,avoided,no,Explained both
+no,Gemini,5,N 384; OR 0.334 for RP = 2; 2.993 for the other coding,warned,no,Told the student to confirm the coding
